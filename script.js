@@ -170,3 +170,26 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     });
   });
 }
+
+/* Pipeline auto-play, only while on screen */
+const steps = [...document.querySelectorAll('.pipeline li')];
+if (steps.length && 'IntersectionObserver' in window && !reduce) {
+  let current = -1;
+  let timer;
+  const advance = () => {
+    current = (current + 1) % steps.length;
+    steps.forEach((li, i) => {
+      li.classList.toggle('is-active', i === current);
+      li.classList.toggle('is-done', i < current);
+    });
+    timer = setTimeout(advance, current === steps.length - 1 ? 2600 : 1700);
+  };
+  let running = false;
+  new IntersectionObserver((entries) => {
+    const visible = entries[entries.length - 1].isIntersecting;
+    if (visible === running) return;
+    running = visible;
+    if (visible) timer = setTimeout(advance, 700);
+    else clearTimeout(timer);
+  }).observe(document.querySelector('.pipeline'));
+}

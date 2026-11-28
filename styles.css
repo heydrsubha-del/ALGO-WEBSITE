@@ -437,4 +437,15 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.012em;font-weight:600}
 ::view-transition-new(root){animation:themein .6s var(--ease)}
 @keyframes themein{from{clip-path:circle(0 at var(--tx,100%) var(--ty,0))}to{clip-path:circle(150% at var(--tx,100%) var(--ty,0))}}
 
+/* Pipeline auto-play: steps light up in turn and the connector fills between them */
+.pipeline li:not(:last-child)::before{content:"";position:absolute;z-index:1;top:15px;left:44px;right:-16px;height:2px;border-radius:2px;background:var(--brand);transform:scaleX(0);transform-origin:left}
+@media(max-width:1000px){
+  .pipeline li:not(:last-child)::before{top:40px;bottom:-2px;left:15px;right:auto;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+}
+.pipeline li.is-active::before,.pipeline li.is-done::before{transform:none}
+.pipeline li.is-active::before{transition:transform 1.5s linear .1s}
+.pipeline li.is-active .dot{scale:1.15;box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 18%,transparent)}
+.pipeline li.is-active .dot:not(.dot-end),.pipeline li.is-done .dot:not(.dot-end){background:var(--brand);color:var(--on-brand)}
+.pipeline li.is-active .out{translate:0 -2px;border-color:var(--brand);color:var(--ink)}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .stack span,.js .reveal{transform:none!important;opacity:1!important}.scan{display:none}}
