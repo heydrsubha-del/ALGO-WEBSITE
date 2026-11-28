@@ -67,7 +67,7 @@
       </div>
 
       <figure class="console" data-tab="raw" aria-label="Illustrative sample: raw message headers with flagged lines, and the resulting risk score">
-        <div class="console-tabs" role="group" aria-label="Sample view"><button type="button" data-tab="raw" aria-pressed="true">Message</button><button type="button" data-tab="result" aria-pressed="false">Risk score <b>71</b></button></div>
+        <div class="console-tabs" role="group" aria-label="Sample view"><button type="button" data-tab="raw" aria-pressed="true">Message</button><button type="button" data-tab="result" aria-pressed="false">Risk score <b>60</b></button></div>
         <div class="pane pane-raw">
           <div class="pane-head"><span class="mono">sample-message.eml</span><span class="mono dim">raw message</span></div>
           <ol class="code">
@@ -89,22 +89,23 @@
         <div class="pane pane-result">
           <div class="pane-head"><span class="mono">Case SAMPLE-042</span><span class="tag tag-sample">Illustrative sample</span></div>
           <div class="result-top">
-            <div><span class="label">Risk score</span><div class="big"><span class="score-num">71</span><span class="score-of">/ 100</span></div></div>
+            <div><span class="label">Risk score</span><div class="big"><span class="score-num">60</span><span class="score-of">/ 100</span></div></div>
             <div class="verdict-text"><span class="tag tag-high">High risk</span><p>Review the evidence before taking action.</p></div>
           </div>
-          <div class="scale" role="img" aria-label="Score 71 sits in the High band, 55 to 74">
+          <div class="scale" role="img" aria-label="Score 60 sits in the High band, 55 to 74">
             <div class="bands"><i style="--w:30;--col:var(--low)"></i><i style="--w:25;--col:var(--med)"></i><i style="--w:20;--col:var(--high)"></i><i style="--w:25;--col:var(--crit)"></i></div>
             <span class="pin"></span>
             <div class="band-labels"><span style="--w:30">Low<small>0–29</small></span><span style="--w:25">Medium<small>30–54</small></span><span style="--w:20">High<small>55–74</small></span><span style="--w:25">Critical<small>75+</small></span></div>
           </div>
           <p class="rows-head"><span>Signal contribution</span><span>Points / max</span></p>
           <ul class="rows">
-            <li data-sig="1"><span>ML phishing-language model</span><span class="meter" style="--v:71%"></span><b>27<small>/38</small></b></li>
-            <li data-sig="2"><span>Business email compromise</span><span class="meter" style="--v:50%"></span><b>9<small>/18</small></b></li>
-            <li data-sig="3"><span>SPF / DKIM / DMARC</span><span class="meter" style="--v:80%"></span><b>12<small>/15</small></b></li>
-            <li data-sig="4"><span>Header &amp; identity anomalies</span><span class="meter" style="--v:67%"></span><b>8<small>/12</small></b></li>
-            <li data-sig="5"><span>Malicious link indicators</span><span class="meter" style="--v:100%"></span><b>12<small>/12</small></b></li>
-            <li data-sig="6"><span>Origin infrastructure</span><span class="meter" style="--v:60%"></span><b>3<small>/5</small></b></li>
+            <li data-sig="1"><span>ML phishing-language model</span><span class="meter" style="--v:73%"></span><b>22<small>/30</small></b></li>
+            <li data-sig="2"><span>Business email compromise</span><span class="meter" style="--v:57%"></span><b>8<small>/14</small></b></li>
+            <li data-sig="3"><span>SPF / DKIM / DMARC</span><span class="meter" style="--v:83%"></span><b>10<small>/12</small></b></li>
+            <li data-sig="4"><span>Header &amp; identity anomalies</span><span class="meter" style="--v:70%"></span><b>7<small>/10</small></b></li>
+            <li data-sig="5"><span>Malicious link indicators</span><span class="meter" style="--v:100%"></span><b>10<small>/10</small></b></li>
+            <li data-sig="6"><span>Origin infrastructure</span><span class="meter" style="--v:75%"></span><b>3<small>/4</small></b></li>
+            <li data-sig="7"><span>Extortion pattern</span><span class="meter" style="--v:0%"></span><b>0<small>/20</small></b></li>
           </ul>
           <p class="pane-foot"><span><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> Hover or tap a flagged line</span><span>Not a live analysis</span></p>
         </div>
@@ -112,13 +113,13 @@
     </section>
 
     <section class="strip" aria-label="Analysis capabilities"><div class="marquee">
-      <ul><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Forensic reports</li><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Forensic reports</li></ul>
-      <ul aria-hidden="true"><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Forensic reports</li><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Forensic reports</li></ul>
+      <ul><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Extortion detection</li><li>Forensic reports</li><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Extortion detection</li><li>Forensic reports</li></ul>
+      <ul aria-hidden="true"><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Extortion detection</li><li>Forensic reports</li><li>Email parsing</li><li>Authentication checks</li><li>Indicator extraction</li><li>Route intelligence</li><li>Extortion detection</li><li>Forensic reports</li></ul>
     </div></section>
 
     <section class="specs section-wrap" aria-label="At a glance">
       <dl>
-        <div><dt>Weighted signals</dt><dd class="num" data-count="6">6</dd><dd class="note">Language, BEC, authentication, headers, links, origin</dd></div>
+        <div><dt>Weighted signals</dt><dd class="num" data-count="7">7</dd><dd class="note">Language, BEC, authentication, headers, links, origin, extortion</dd></div>
         <div><dt>Point scale</dt><dd class="num" data-count="100">100</dd><dd class="note">Each signal scores against its own maximum</dd></div>
         <div><dt>Verdict bands</dt><dd class="num" data-count="4">4</dd><dd class="note">Low, medium, high and critical</dd></div>
         <div><dt>Mailbox changes</dt><dd class="num" data-count="0">0</dd><dd class="note">IMAP access is read-only</dd></div>
@@ -135,41 +136,42 @@
         <article class="cell cell-weights">
           <svg class="i tile" aria-hidden="true" style="--c:var(--brand)"><use href="#i-search"/></svg>
           <h3>Explainable detection</h3>
-          <p>A text classifier, authentication checks, identity anomalies, link signals, and origin context combine into a weighted risk score you can inspect line by line.</p>
-          <div class="stack" role="img" aria-label="Default weights: ML phishing-language 38, business email compromise 18, authentication 15, header anomalies 12, link indicators 12, origin reputation 5">
-            <span style="--w:38"></span><span style="--w:18"></span><span style="--w:15"></span><span style="--w:12"></span><span style="--w:12"></span><span style="--w:5"></span>
+          <p>A text classifier, a rule-based extortion detector, authentication checks, identity anomalies, link signals, and origin context combine into a weighted risk score you can inspect line by line.</p>
+          <div class="stack" role="img" aria-label="Default weights: ML phishing-language 30, extortion pattern 20, business email compromise 14, authentication 12, header anomalies 10, link indicators 10, origin reputation 4">
+            <span data-sig="1" style="--w:30"></span><span data-sig="7" style="--w:20"></span><span data-sig="2" style="--w:14"></span><span data-sig="3" style="--w:12"></span><span data-sig="4" style="--w:10"></span><span data-sig="5" style="--w:10"></span><span data-sig="6" style="--w:4"></span>
           </div>
           <ul class="legend">
-            <li><span>ML phishing-language model</span><b>38</b></li>
-            <li><span>Business email compromise pattern</span><b>18</b></li>
-            <li><span>SPF / DKIM / DMARC authentication</span><b>15</b></li>
-            <li><span>Header &amp; identity anomalies</span><b>12</b></li>
-            <li><span>Malicious link indicators</span><b>12</b></li>
-            <li><span>Origin infrastructure reputation</span><b>5</b></li>
+            <li data-sig="1"><span>ML phishing-language model</span><b>30</b></li>
+            <li data-sig="7"><span>Extortion pattern (rule-based)</span><b>20</b></li>
+            <li data-sig="2"><span>Business email compromise pattern</span><b>14</b></li>
+            <li data-sig="3"><span>SPF / DKIM / DMARC authentication</span><b>12</b></li>
+            <li data-sig="4"><span>Header &amp; identity anomalies</span><b>10</b></li>
+            <li data-sig="5"><span>Malicious link indicators</span><b>10</b></li>
+            <li data-sig="6"><span>Origin infrastructure reputation</span><b>4</b></li>
           </ul>
           <p class="caption">Default weights, out of 100. Adjustable in <code>config.py</code>.</p>
         </article>
         <div class="caps">
           <article class="cap" style="--c:var(--green)">
             <svg class="i tile" aria-hidden="true"><use href="#i-pin"/></svg>
-            <div><h3>Trace the route</h3><p>Reconstruct mail hops and review approximate origin and infrastructure clues, including VPN or Tor context.</p><p class="tags"><span>Received chain</span><span>Geolocation</span><span>Tor / VPN checks</span></p></div>
+            <div><h3>Trace the route</h3><p>Reconstruct mail hops and review approximate origin and infrastructure clues, including VPN or Tor context.</p><p class="tags"><span>Received chain</span><span>Geolocation</span><span>Tor exit nodes</span></p></div>
           </article>
           <article class="cap" style="--c:var(--violet)">
             <svg class="i tile" aria-hidden="true"><use href="#i-net"/></svg>
-            <div><h3>Connect related cases</h3><p>Compare indicators and origin patterns to surface possible campaigns. Optional local models add evidence-limited narratives.</p><p class="tags"><span>Indicator overlap</span><span>Optional local AI</span></p></div>
+            <div><h3>Connect related cases</h3><p>Compare indicators and origin patterns, and link senders, domains, IPs and wallets in a graph, to surface possible campaigns. Optional local models add evidence-limited narratives.</p><p class="tags"><span>Correlation graph</span><span>Optional local AI</span></p></div>
           </article>
           <article class="cap" style="--c:var(--high)">
             <svg class="i tile" aria-hidden="true"><use href="#i-file"/></svg>
-            <div><h3>Keep the evidence clear</h3><p>Reports carry the score breakdown, extracted indicators, routing observations, and a hash of the source evidence.</p><p class="tags"><span>SHA-256 hash</span><span>Markdown export</span></p></div>
+            <div><h3>Keep the evidence clear</h3><p>Reports carry the score breakdown, extracted indicators, routing observations, and a hash of the source evidence.</p><p class="tags"><span>SHA-256 hash</span><span>4 report types</span></p></div>
           </article>
         </div>
             <div class="sources">
         <div class="sources-text"><h3>Built for an investigator’s workflow</h3><p>Review uploaded messages, CSV batches, or a read-only IMAP mailbox. Local threat memory and analyst feedback help organise repeat observations while keeping a human review step.</p></div>
         <dl>
           <div><dt>EML / TXT</dt><dd>Single messages</dd></div>
-          <div><dt>CSV batch</dt><dd>Many at once</dd></div>
+          <div><dt>CSV batch</dt><dd>Up to 50 MB per file</dd></div>
           <div><dt>Read-only IMAP</dt><dd>Mailbox untouched</dd></div>
-          <div><dt>Local memory</dt><dd>Repeat observations</dd></div>
+          <div><dt>Local memory</dt><dd>Learns from feedback</dd></div>
         </dl>
       </div>
       </div>
@@ -192,18 +194,20 @@
       </div>
     </section>
 
-    <section class="roadmap section-wrap" id="roadmap">
+    <section class="detector section-wrap" id="extortion">
       <div class="notice">
         <div>
-          <span class="tag tag-plan">In development</span>
+          <span class="tag tag-new">New · rule-based</span>
           <h2>Recognise the pattern. <span class="soft">Handle the message with care.</span></h2>
-          <p>A sextortion detection capability is planned to identify context that combines claims of private material, financial demands, and threats of exposure. It is not represented as a released or validated detector.</p>
+          <p>A separate, explainable extortion and sextortion detector looks for four kinds of evidence. It fires only when several combine, so a single photo mention or dollar figure is not enough. Quoted or educational text is routed to review instead.</p>
+          <p class="fine">A confident match sets a High floor on the verdict. No accuracy figures are published yet.</p>
         </div>
         <dl class="pilot">
-          <div class="pilot-title"><dt>Planned pilot</dt><dd>Synthetic and authorised samples only</dd></div>
-          <div><dt>Accuracy</dt><dd>Not yet measured</dd></div>
-          <div><dt>False positives</dt><dd>Not yet measured</dd></div>
-          <div><dt>Usability</dt><dd>Not yet measured</dd></div>
+          <div class="pilot-title"><dt>Four evidence categories</dt><dd>Worth up to 20 of 100 points</dd></div>
+          <div><dt>Possession claim</dt><dd>Claims private material</dd></div>
+          <div><dt>Distribution threat</dt><dd>Threatens exposure</dd></div>
+          <div><dt>Payment demand</dt><dd>Demands payment</dd></div>
+          <div><dt>Coercive pressure</dt><dd>Applies pressure</dd></div>
         </dl>
       </div>
     </section>
@@ -238,7 +242,7 @@
         <p>Email threat analysis with explainable signals, routing context and evidence-led reports.</p>
       </div>
       <nav aria-label="Product"><p class="foot-title">Product</p><a href="#platform">Platform</a><a href="#workflow">Workflow</a><a href="https://sarkar000algorithmistic.streamlit.app/" target="_blank" rel="noreferrer">Launch app</a></nav>
-      <nav aria-label="Project"><p class="foot-title">Project</p><a href="#privacy">Privacy &amp; control</a><a href="#roadmap">Roadmap</a><a href="#top">Back to top</a></nav>
+      <nav aria-label="Project"><p class="foot-title">Project</p><a href="#privacy">Privacy &amp; control</a><a href="#extortion">Extortion detection</a><a href="#top">Back to top</a></nav>
     </div>
     <div class="footer-bar section-wrap"><small>© <span id="year"></span> Algorithmistic</small><small>Smart India Hackathon · SIH26106</small></div>
   </footer>
