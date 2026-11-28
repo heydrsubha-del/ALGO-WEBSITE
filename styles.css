@@ -375,4 +375,66 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.012em;font-weight:600}
   .mobile-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;min-height:52px;box-shadow:0 14px 32px -10px rgba(0,0,0,.5);visibility:hidden;transform:translateY(calc(100% + 28px));transition:transform .35s var(--ease),visibility .35s}
   body.show-cta:not(.cta-hide) .mobile-cta{visibility:visible;transform:none}
 }
+/* Motion layer. Uses translate/scale so it never fights existing transforms; script-driven classes are skipped under reduced motion. */
+.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--brand),var(--violet));transform:scaleX(0);transform-origin:left;pointer-events:none}
+.site-header{transition:box-shadow .3s}
+.site-header.is-scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.site-nav>a[aria-current]{color:var(--ink)}
+.site-nav>a[aria-current]::after{transform:scaleX(1)}
+.brand img{transition:rotate .6s var(--ease),scale .3s var(--ease)}
+.brand:hover img{rotate:360deg;scale:1.06}
+
+.hero h1 .soft{background:linear-gradient(100deg,var(--muted) 42%,var(--brand) 50%,var(--muted) 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 2.4s .9s ease-in-out backwards}
+@keyframes sheen{from{background-position:0 0}}
+.grid-bg{animation:drift 24s linear infinite}
+.grid-bg.is-paused{animation-play-state:paused}
+@keyframes drift{to{background-position:calc(50% + 64px) 64px}}
+
+.pop{opacity:0}
+.pop.pop-in{animation:pop .7s var(--ease) calc(var(--n,0)*70ms) both}
+@keyframes pop{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.pop-in .tile{animation:draw 1.3s calc(var(--n,0)*70ms + .15s) var(--ease) backwards}
+@keyframes draw{from{stroke-dasharray:100;stroke-dashoffset:100}to{stroke-dasharray:100;stroke-dashoffset:0}}
+.js .specs dl.in .viz i{transform-origin:left;animation:fill 1s .35s var(--ease) backwards}
+.js .specs dl.in :is(.viz-ruler,.viz-flat){animation:wipe 1.2s .35s var(--ease) backwards}
+@keyframes wipe{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px 0 -4px 0)}}
+.js .reveal.in .eyebrow::before,.js .reveal.in.eyebrow::before{animation:blip .8s .3s var(--ease) 2}
+@keyframes blip{50%{scale:1.7;rotate:90deg}}
+.js .pipeline.in .dot-end{animation:ring 2.4s 1.2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
+.tag-new{animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}}
+.seal{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+
+.spot{position:relative;isolation:isolate}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c,var(--brand)) 10%,transparent),transparent 70%);opacity:0;transition:opacity .35s}
+
+.button:not(.mobile-cta){position:relative;overflow:hidden;transition:background .2s,border-color .2s,transform .12s,box-shadow .2s,translate .25s var(--ease),visibility .35s}
+.mobile-cta{overflow:hidden}
+.button-primary::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-110%)}
+.tile,.dot,.tags span,.out{transition:translate .3s var(--ease),scale .3s var(--ease),rotate .3s var(--ease),border-color .3s,box-shadow .3s}
+.legend li,.privacy-points li>div,.site-footer nav a{transition:translate .25s var(--ease),color .2s}
+@media(hover:hover){
+  .spot:hover::before{opacity:1}
+  .button:hover{translate:0 -2px}
+  .button-primary:hover::after{transform:translateX(110%);transition:transform .7s var(--ease)}
+  .cap:hover .tile,.cell-weights:hover .tile,.privacy-points li:hover .tile{scale:1.1;rotate:-6deg}
+  .tags span:hover{translate:0 -2px;border-color:var(--c,var(--brand))}
+  .pipeline li:hover .dot{scale:1.15;box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 16%,transparent)}
+  .pipeline li:hover .out{translate:0 -2px;border-color:var(--brand)}
+  .legend li:hover,.privacy-points li:hover>div,.site-footer nav a:hover{translate:4px 0}
+}
+@media(max-width:900px){
+  .site-nav.is-open>*{animation:menuin .4s var(--ease) backwards}
+  .site-nav.is-open>:nth-child(2){animation-delay:.04s}.site-nav.is-open>:nth-child(3){animation-delay:.08s}.site-nav.is-open>:nth-child(4){animation-delay:.12s}.site-nav.is-open>:nth-child(5){animation-delay:.16s}
+}
+@keyframes menuin{from{opacity:0;translate:-12px 0}}
+@media(max-width:700px){.pane{animation:pop .4s var(--ease) backwards}}
+
+/* Theme change: circular reveal from the switch */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:themein .6s var(--ease)}
+@keyframes themein{from{clip-path:circle(0 at var(--tx,100%) var(--ty,0))}to{clip-path:circle(150% at var(--tx,100%) var(--ty,0))}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .stack span,.js .reveal{transform:none!important;opacity:1!important}.scan{display:none}}
