@@ -173,7 +173,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
 
 /* Pipeline auto-play, only while on screen */
 const steps = [...document.querySelectorAll('.pipeline li')];
-if (steps.length && 'IntersectionObserver' in window && !reduce) {
+if (steps.length && 'IntersectionObserver' in window) {
   let current = -1;
   let timer;
   const advance = () => {
