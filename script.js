@@ -161,7 +161,7 @@ if ('IntersectionObserver' in window && !reduce) {
 
 /* Cursor spotlight on cards (mouse only) */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-  document.querySelectorAll('.cell-weights,.cap,.sources-text,.notice').forEach((card) => {
+  document.querySelectorAll('.cell-weights,.cap,.sources-text').forEach((card) => {
     card.classList.add('spot');
     card.addEventListener('pointermove', (e) => {
       const box = card.getBoundingClientRect();
