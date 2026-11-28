@@ -417,8 +417,6 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.012em;font-weight:600}
   .button-primary:hover::after{transform:translateX(110%);transition:transform .7s var(--ease)}
   .cap:hover .tile,.cell-weights:hover .tile,.privacy-points li:hover .tile{scale:1.1;rotate:-6deg}
   .tags span:hover{translate:0 -2px;border-color:var(--c,var(--brand))}
-  .pipeline li:hover .dot{scale:1.15;box-shadow:0 0 0 6px color-mix(in srgb,var(--brand) 16%,transparent)}
-  .pipeline li:hover .out{translate:0 -2px;border-color:var(--brand)}
   .legend li:hover,.privacy-points li:hover>div,.site-footer nav a:hover{translate:4px 0}
 }
 @media(max-width:900px){
@@ -440,10 +438,6 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.012em;font-weight:600}
 }
 .pipeline li.is-active::before,.pipeline li.is-done::before{transform:none}
 .pipeline li.is-active::before{transition:transform 1.5s linear .1s}
-.pipeline li.is-active .dot{scale:1.15;box-shadow:0 0 0 7px color-mix(in srgb,var(--brand) 20%,transparent),0 0 22px 6px color-mix(in srgb,var(--brand) 38%,transparent)}
-.pipeline li.is-active .dot-end{box-shadow:0 0 0 7px color-mix(in srgb,var(--green) 22%,transparent),0 0 22px 6px color-mix(in srgb,var(--green) 45%,transparent)}
-.pipeline li.is-active .out{translate:0 -2px;border-color:var(--brand)}
-
 /* Extortion detector panel */
 .notice{position:relative;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(0,1fr);box-shadow:var(--shadow)}
 .notice::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--violet),transparent)}
@@ -582,5 +576,23 @@ h3{font-size:18px;line-height:1.3;letter-spacing:-.012em;font-weight:600}
 .rows b{padding:3px 0;border-radius:7px;background:color-mix(in srgb,var(--s) 14%,transparent);text-align:center}
 .rows li{grid-template-columns:minmax(0,1fr) 96px 52px}
 @media(max-width:700px){.console{border-radius:16px}.rows li{grid-template-columns:minmax(0,1fr) 52px}}
+
+/* Workflow: filled progress, no halo */
+.pipeline li:not(:last-child)::after,.pipeline li:not(:last-child)::before{height:3px}
+.pipeline li:not(:last-child)::before{background:linear-gradient(90deg,var(--brand),var(--violet))}
+.pipeline .dot{transition:scale .35s var(--ease),background-color .35s,color .35s,border-color .35s}
+.pipeline li.is-done .dot,.pipeline li.is-active .dot{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
+.pipeline li.is-active .dot{scale:1.2}
+.pipeline li .dot-end,.pipeline li.is-active .dot-end{border-color:var(--green);background:var(--green);color:var(--bg)}
+.pipeline h3{transition:color .35s}
+.pipeline li.is-active h3{color:var(--brand)}
+.pipeline li.is-active:last-child h3{color:var(--green)}
+.pipeline .out{border-radius:99px;padding:4px 12px;transition:translate .3s var(--ease),border-color .35s,background-color .35s,color .35s}
+.pipeline li.is-active .out{translate:0 -3px;border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--ink)}
+.pipeline li.is-active:last-child .out{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--surface))}
+@media(max-width:1000px){
+  .pipeline li:not(:last-child)::after,.pipeline li:not(:last-child)::before{width:3px;height:auto;left:14.5px}
+  .pipeline li:not(:last-child)::before{background:linear-gradient(var(--brand),var(--violet))}
+}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .stack span,.js .reveal{transform:none!important;opacity:1!important}.scan{display:none}}
